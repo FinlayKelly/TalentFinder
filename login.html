@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TalentFinder — Sign In</title>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: #F3F4F6; color: #111827; min-height: 100vh; display: flex; flex-direction: column; }
+
+.top-bar { background: white; border-bottom: 1px solid #E5E7EB; padding: 0 32px; height: 56px; display: flex; align-items: center; }
+.logo { display: flex; align-items: center; gap: 8px; }
+.logo-mark { width: 30px; height: 30px; background: #6366F1; border-radius: 7px; display: flex; align-items: center; justify-content: center; }
+.logo-mark svg { width: 16px; height: 16px; fill: white; }
+.logo-name { font-size: 15px; font-weight: 700; color: #111827; }
+
+.main { flex: 1; display: flex; align-items: center; justify-content: center; padding: 40px 20px; }
+
+.card-wrap { width: 100%; max-width: 400px; }
+
+.login-card { background: white; border: 1px solid #E5E7EB; border-radius: 14px; padding: 36px 32px; }
+.card-title { font-size: 20px; font-weight: 700; color: #111827; margin-bottom: 4px; }
+.card-sub { font-size: 13px; color: #6B7280; margin-bottom: 28px; }
+
+.field { margin-bottom: 16px; }
+.field label { display: block; font-size: 12px; font-weight: 600; color: #374151; margin-bottom: 6px; }
+.field input { width: 100%; padding: 10px 12px; border: 1px solid #E5E7EB; border-radius: 8px; font-size: 13px; color: #111827; outline: none; transition: border-color 0.15s, box-shadow 0.15s; background: white; font-family: inherit; }
+.field input:focus { border-color: #6366F1; box-shadow: 0 0 0 3px rgba(99,102,241,0.1); }
+.field input::placeholder { color: #9CA3AF; }
+
+.field-row { display: flex; align-items: center; justify-content: space-between; margin-bottom: 6px; }
+.forgot { font-size: 12px; color: #6366F1; font-weight: 600; cursor: pointer; }
+.forgot:hover { text-decoration: underline; }
+
+.btn-signin { width: 100%; padding: 10px; background: #6366F1; color: white; border: none; border-radius: 8px; font-size: 14px; font-weight: 600; cursor: pointer; margin-top: 8px; transition: background 0.15s; }
+.btn-signin:hover { background: #4F46E5; }
+
+.divider { display: flex; align-items: center; gap: 12px; margin: 20px 0; }
+.divider-line { flex: 1; height: 1px; background: #E5E7EB; }
+.divider-text { font-size: 11px; color: #9CA3AF; }
+
+.help-text { text-align: center; font-size: 12px; color: #9CA3AF; margin-top: 20px; }
+.help-text a { color: #6366F1; font-weight: 600; cursor: pointer; }
+
+.agency-badge { background: #F9FAFB; border: 1px solid #E5E7EB; border-radius: 8px; padding: 10px 14px; display: flex; align-items: center; gap: 10px; margin-bottom: 24px; }
+.agency-icon { width: 32px; height: 32px; background: #EEF2FF; border-radius: 7px; display: flex; align-items: center; justify-content: center; font-size: 14px; }
+.agency-badge-name { font-size: 13px; font-weight: 600; color: #111827; }
+.agency-badge-sub { font-size: 11px; color: #9CA3AF; }
+
+/* FORGOT PASSWORD VIEW */
+.view { display: none; }
+.view.active { display: block; }
+
+/* SET PASSWORD VIEW */
+.strength-bar { height: 4px; background: #E5E7EB; border-radius: 2px; margin-top: 8px; overflow: hidden; }
+.strength-fill { height: 100%; border-radius: 2px; transition: width 0.3s, background 0.3s; width: 0%; background: #EF4444; }
+
+.success-icon { width: 56px; height: 56px; background: #D1FAE5; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 24px; margin: 0 auto 16px; }
+</style>
+</head>
+<body>
+
+<div class="top-bar">
+  <div class="logo">
+    <div class="logo-mark"><svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg></div>
+    <div class="logo-name">TalentFinder</div>
+  </div>
+</div>
+
+<div class="main">
+  <div class="card-wrap">
+
+    <!-- SIGN IN -->
+    <div class="view active" id="view-signin">
+      <div class="login-card">
+        <div class="card-title">Sign in</div>
+        <div class="card-sub">Enter your email and password to access your workspace.</div>
+
+        <div class="agency-badge">
+          <div class="agency-icon">🏫</div>
+          <div>
+            <div class="agency-badge-name">Premier Education Group</div>
+            <div class="agency-badge-sub">Workspace · talentfinder.io/premier</div>
+          </div>
+        </div>
+
+        <div class="field">
+          <label>Email address</label>
+          <input type="email" placeholder="james@premiereducation.co.uk" value="james@premiereducation.co.uk">
+        </div>
+        <div class="field">
+          <div class="field-row">
+            <label style="margin-bottom:0">Password</label>
+            <span class="forgot" onclick="showView('view-forgot')">Forgot password?</span>
+          </div>
+          <input type="password" placeholder="Enter your password" value="••••••••••">
+        </div>
+
+        <button class="btn-signin" onclick="showView('view-2fa')">Sign in →</button>
+
+        <div class="help-text">Not set up yet? <a>Contact your agency admin</a></div>
+      </div>
+    </div>
+
+    <!-- FORGOT PASSWORD -->
+    <div class="view" id="view-forgot">
+      <div class="login-card">
+        <div class="card-title">Reset your password</div>
+        <div class="card-sub">Enter your email and we'll send you a link to reset your password.</div>
+        <div class="field">
+          <label>Email address</label>
+          <input type="email" placeholder="james@premiereducation.co.uk">
+        </div>
+        <button class="btn-signin" onclick="showView('view-forgot-sent')">Send reset link</button>
+        <div class="help-text"><a onclick="showView('view-signin')">← Back to sign in</a></div>
+      </div>
+    </div>
+
+    <!-- FORGOT — EMAIL SENT -->
+    <div class="view" id="view-forgot-sent">
+      <div class="login-card" style="text-align:center">
+        <div class="success-icon">✉️</div>
+        <div class="card-title" style="text-align:center">Check your inbox</div>
+        <div class="card-sub" style="text-align:center;margin-bottom:20px">We've sent a password reset link to <strong>james@premiereducation.co.uk</strong>. It expires in 30 minutes.</div>
+        <button class="btn-signin" onclick="showView('view-signin')">Back to sign in</button>
+        <div class="help-text">Didn't get it? <a onclick="showView('view-forgot-sent')">Resend email</a></div>
+      </div>
+    </div>
+
+    <!-- SET NEW PASSWORD (first login or reset) -->
+    <div class="view" id="view-set-password">
+      <div class="login-card">
+        <div class="card-title">Set your password</div>
+        <div class="card-sub">You've been invited to TalentFinder by <strong>Premier Education Group</strong>. Create a password to activate your account.</div>
+
+        <div class="agency-badge">
+          <div class="agency-icon">🏫</div>
+          <div>
+            <div class="agency-badge-name">Premier Education Group</div>
+            <div class="agency-badge-sub">Invited by: Sarah Jones (Admin)</div>
+          </div>
+        </div>
+
+        <div class="field">
+          <label>Your name</label>
+          <input type="text" placeholder="James Kelly" value="James Kelly">
+        </div>
+        <div class="field">
+          <label>Email</label>
+          <input type="email" value="james@premiereducation.co.uk" style="background:#F9FAFB;color:#9CA3AF" readonly>
+        </div>
+        <div class="field">
+          <label>New password</label>
+          <input type="password" placeholder="Minimum 8 characters" oninput="updateStrength(this.value)">
+          <div class="strength-bar"><div class="strength-fill" id="strength-fill"></div></div>
+          <div style="font-size:11px;color:#9CA3AF;margin-top:4px" id="strength-label">Enter a password</div>
+        </div>
+        <div class="field">
+          <label>Confirm password</label>
+          <input type="password" placeholder="Repeat your password">
+        </div>
+        <button class="btn-signin" onclick="showView('view-tos')">Activate account →</button>
+      </div>
+    </div>
+
+    <!-- TERMS OF SERVICE ACCEPTANCE -->
+    <div class="view" id="view-tos">
+      <div class="login-card">
+        <div class="card-title">Terms of Service</div>
+        <div class="card-sub">Please read and accept before continuing.</div>
+        <div style="background:#F9FAFB;border:1px solid #E5E7EB;border-radius:8px;padding:14px 16px;max-height:180px;overflow-y:auto;font-size:11px;color:#374151;line-height:1.7;margin:16px 0">
+          <strong>TalentFinder Platform Terms of Service</strong><br><br>
+          By using TalentFinder you agree to use the platform in accordance with applicable data protection law, including UK GDPR and the Data Protection Act 2018. You are responsible for ensuring that all candidate data processed through your account has a valid lawful basis (typically legitimate interest for recruitment purposes).<br><br>
+          You must not share your account credentials with others. Each consultant must have their own account. You are responsible for all activity under your account.<br><br>
+          Candidate data must not be retained beyond the period necessary for recruitment purposes. You must action deletion requests promptly using the GDPR tools in Settings.<br><br>
+          TalentFinder aggregates data from public sources. You acknowledge that you are the data controller for candidate records in your workspace. A Data Processing Agreement is available on request.<br><br>
+          These terms are governed by English law. Full terms available at talentfinder.io/terms.
+        </div>
+        <label style="display:flex;align-items:flex-start;gap:10px;margin-bottom:16px;cursor:pointer">
+          <input type="checkbox" id="tos-check" style="margin-top:2px;accent-color:#6366F1">
+          <span style="font-size:12px;color:#374151">I have read and agree to the <span style="color:#6366F1;font-weight:600">Terms of Service</span> and <span style="color:#6366F1;font-weight:600">Privacy Policy</span></span>
+        </label>
+        <button class="btn-signin" onclick="if(document.getElementById('tos-check').checked){showView('view-dashboard-redirect')}else{document.getElementById('tos-err').style.display='block'}">Continue to Dashboard →</button>
+        <div id="tos-err" style="display:none;margin-top:8px;font-size:11px;color:#EF4444;text-align:center">Please accept the Terms of Service to continue.</div>
+      </div>
+    </div>
+
+    <!-- 2FA VERIFICATION -->
+    <div class="view" id="view-2fa">
+      <div class="login-card" style="text-align:center">
+        <div style="width:52px;height:52px;background:#EEF2FF;border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 16px;font-size:22px">🔐</div>
+        <div class="card-title" style="text-align:center">Two-factor verification</div>
+        <div class="card-sub" style="text-align:center;margin-bottom:24px">Enter the 6-digit code from your authenticator app.</div>
+        <div class="agency-badge" style="margin-bottom:20px">
+          <div class="agency-icon">🏫</div>
+          <div>
+            <div class="agency-badge-name">james@premiereducation.co.uk</div>
+            <div class="agency-badge-sub">Premier Education Group</div>
+          </div>
+        </div>
+        <div style="display:flex;gap:8px;justify-content:center;margin-bottom:8px">
+          <input maxlength="1" style="width:44px;height:52px;text-align:center;font-size:22px;font-weight:700;border:1px solid #E5E7EB;border-radius:8px;outline:none;font-family:inherit;color:#111827" oninput="if(this.value&&this.nextElementSibling&&this.nextElementSibling.tagName==='INPUT')this.nextElementSibling.focus()">
+          <input maxlength="1" style="width:44px;height:52px;text-align:center;font-size:22px;font-weight:700;border:1px solid #E5E7EB;border-radius:8px;outline:none;font-family:inherit;color:#111827" oninput="if(this.value&&this.nextElementSibling&&this.nextElementSibling.tagName==='INPUT')this.nextElementSibling.focus()">
+          <input maxlength="1" style="width:44px;height:52px;text-align:center;font-size:22px;font-weight:700;border:1px solid #E5E7EB;border-radius:8px;outline:none;font-family:inherit;color:#111827" oninput="if(this.value&&this.nextElementSibling)this.nextElementSibling.focus()">
+          <div style="display:flex;align-items:center;color:#D1D5DB;font-size:20px">&mdash;</div>
+          <input maxlength="1" style="width:44px;height:52px;text-align:center;font-size:22px;font-weight:700;border:1px solid #E5E7EB;border-radius:8px;outline:none;font-family:inherit;color:#111827" oninput="if(this.value&&this.nextElementSibling&&this.nextElementSibling.tagName==='INPUT')this.nextElementSibling.focus()">
+          <input maxlength="1" style="width:44px;height:52px;text-align:center;font-size:22px;font-weight:700;border:1px solid #E5E7EB;border-radius:8px;outline:none;font-family:inherit;color:#111827" oninput="if(this.value&&this.nextElementSibling&&this.nextElementSibling.tagName==='INPUT')this.nextElementSibling.focus()">
+          <input maxlength="1" style="width:44px;height:52px;text-align:center;font-size:22px;font-weight:700;border:1px solid #E5E7EB;border-radius:8px;outline:none;font-family:inherit;color:#111827">
+        </div>
+        <div style="font-size:11px;color:#9CA3AF;margin-bottom:20px">Code refreshes every 30 seconds</div>
+        <label style="display:flex;align-items:center;gap:8px;justify-content:center;margin-bottom:20px;cursor:pointer">
+          <input type="checkbox" style="accent-color:#6366F1">
+          <span style="font-size:12px;color:#374151">Trust this device for 30 days</span>
+        </label>
+        <button class="btn-signin" onclick="showView('view-dashboard-redirect')">Verify →</button>
+        <div class="help-text" style="margin-top:16px">Lost your phone? <a onclick="showView('view-recovery')">Use a recovery code</a></div>
+        <div class="help-text" style="margin-top:6px"><a onclick="showView('view-signin')">&#x2190; Back to sign in</a></div>
+      </div>
+    </div>
+
+    <!-- RECOVERY CODE -->
+    <div class="view" id="view-recovery">
+      <div class="login-card">
+        <div class="card-title">Use a recovery code</div>
+        <div class="card-sub" style="margin-bottom:20px">Enter one of the single-use recovery codes you saved when setting up 2FA.</div>
+        <div class="field">
+          <label>Recovery code</label>
+          <input type="text" placeholder="TFRD-XXXX-XXXX" style="font-family:monospace;letter-spacing:.05em">
+        </div>
+        <button class="btn-signin" onclick="showView('view-dashboard-redirect')">Verify &rarr;</button>
+        <div class="help-text" style="margin-top:16px"><a onclick="showView('view-2fa')">&#x2190; Back to 2FA</a></div>
+      </div>
+    </div>
+
+    <!-- REDIRECT (demo only) -->
+    <div class="view" id="view-dashboard-redirect">
+      <div class="login-card" style="text-align:center">
+        <div class="success-icon">✅</div>
+        <div class="card-title" style="text-align:center">Signed in</div>
+        <div class="card-sub" style="text-align:center;margin-bottom:20px">Redirecting to your dashboard...</div>
+        <a href="dashboard.html"><button class="btn-signin">Open Dashboard →</button></a>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<script>
+function showView(id) {
+  document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+}
+
+function updateStrength(val) {
+  const fill = document.getElementById('strength-fill');
+  const label = document.getElementById('strength-label');
+  if (!val) { fill.style.width = '0%'; label.textContent = 'Enter a password'; return; }
+  let score = 0;
+  if (val.length >= 8) score++;
+  if (val.length >= 12) score++;
+  if (/[A-Z]/.test(val)) score++;
+  if (/[0-9]/.test(val)) score++;
+  if (/[^A-Za-z0-9]/.test(val)) score++;
+  const map = [
+    { w: '20%', c: '#EF4444', t: 'Too weak' },
+    { w: '40%', c: '#F59E0B', t: 'Weak' },
+    { w: '60%', c: '#F59E0B', t: 'Fair' },
+    { w: '80%', c: '#10B981', t: 'Good' },
+    { w: '100%', c: '#10B981', t: 'Strong' },
+  ];
+  const s = map[Math.min(score - 1, 4)] || map[0];
+  fill.style.width = s.w; fill.style.background = s.c; label.textContent = s.t;
+  label.style.color = s.c;
+}
+
+// Demo: show set-password view if ?invite in URL
+if (window.location.search.includes('invite')) showView('view-set-password');
+</script>
+</body>
+</html>

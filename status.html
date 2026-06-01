@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TalentFinder Status</title>
+<style>
+* { margin:0; padding:0; box-sizing:border-box; }
+body { font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif; background:#F3F4F6; color:#111827; font-size:13px; min-height:100vh; }
+.header { background:white; border-bottom:1px solid #E5E7EB; padding:0 32px; height:56px; display:flex; align-items:center; justify-content:space-between; }
+.logo { display:flex; align-items:center; gap:8px; }
+.logo-mark { width:28px; height:28px; background:#6366F1; border-radius:7px; display:flex; align-items:center; justify-content:center; }
+.logo-mark svg { width:15px; height:15px; }
+.logo-name { font-size:14px; font-weight:700; color:#111827; }
+.logo-sub { font-size:11px; color:#9CA3AF; }
+.container { max-width:720px; margin:0 auto; padding:32px 20px; }
+.status-hero { background:white; border:1px solid #E5E7EB; border-radius:12px; padding:28px; text-align:center; margin-bottom:24px; }
+.status-indicator { display:inline-flex; align-items:center; gap:10px; padding:10px 20px; border-radius:99px; font-size:15px; font-weight:700; margin-bottom:12px; }
+.all-good { background:#D1FAE5; color:#065F46; }
+.status-sub { font-size:13px; color:#6B7280; }
+.section-title { font-size:12px; font-weight:700; color:#374151; text-transform:uppercase; letter-spacing:.06em; margin:0 0 10px; }
+.card { background:white; border:1px solid #E5E7EB; border-radius:10px; overflow:hidden; margin-bottom:20px; }
+.component { display:flex; align-items:center; gap:12px; padding:13px 18px; border-bottom:1px solid #F3F4F6; }
+.component:last-child { border-bottom:none; }
+.comp-dot { width:10px; height:10px; border-radius:50%; flex-shrink:0; }
+.op { background:#10B981; }
+.deg { background:#F59E0B; }
+.out { background:#EF4444; }
+.comp-name { flex:1; font-size:13px; font-weight:600; color:#111827; }
+.comp-detail { font-size:11px; color:#9CA3AF; }
+.comp-status { font-size:11px; font-weight:700; }
+.op-lbl { color:#065F46; }
+.deg-lbl { color:#92400E; }
+.uptime-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:12px; margin-bottom:24px; }
+.uptime-card { background:white; border:1px solid #E5E7EB; border-radius:10px; padding:16px; text-align:center; }
+.uptime-val { font-size:22px; font-weight:800; color:#065F46; }
+.uptime-lbl { font-size:11px; color:#9CA3AF; margin-top:4px; }
+.incident-item { padding:14px 18px; border-bottom:1px solid #F3F4F6; }
+.incident-item:last-child { border-bottom:none; }
+.incident-title { font-size:13px; font-weight:600; color:#111827; margin-bottom:3px; }
+.incident-meta { font-size:11px; color:#9CA3AF; }
+.incident-body { font-size:12px; color:#374151; margin-top:6px; line-height:1.5; }
+.resolved { display:inline-block; font-size:9px; font-weight:700; padding:1px 7px; border-radius:9px; background:#D1FAE5; color:#065F46; margin-left:6px; vertical-align:middle; }
+.footer { text-align:center; padding:24px; font-size:11px; color:#9CA3AF; }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="logo">
+    <div class="logo-mark"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg></div>
+    <div>
+      <div class="logo-name">TalentFinder</div>
+      <div class="logo-sub">Status Page</div>
+    </div>
+  </div>
+  <div style="font-size:11px;color:#9CA3AF">Last updated: <strong style="color:#374151">Today at 14:32 BST</strong></div>
+</div>
+
+<div class="container">
+
+  <!-- Overall status -->
+  <div class="status-hero">
+    <div class="status-indicator all-good">
+      <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+      All Systems Operational
+    </div>
+    <div class="status-sub">No active incidents. All platform components are running normally.</div>
+  </div>
+
+  <!-- Uptime -->
+  <div class="uptime-grid">
+    <div class="uptime-card"><div class="uptime-val">99.97%</div><div class="uptime-lbl">Uptime — last 30 days</div></div>
+    <div class="uptime-card"><div class="uptime-val">99.99%</div><div class="uptime-lbl">Uptime — last 90 days</div></div>
+    <div class="uptime-card"><div class="uptime-val">0</div><div class="uptime-lbl">Active incidents</div></div>
+  </div>
+
+  <!-- Core Platform -->
+  <div class="section-title">Core Platform</div>
+  <div class="card" style="margin-bottom:20px">
+    <div class="component">
+      <div class="comp-dot op"></div>
+      <div style="flex:1"><div class="comp-name">Recruiter Dashboard</div><div class="comp-detail">Web application · All regions</div></div>
+      <span class="comp-status op-lbl">Operational</span>
+    </div>
+    <div class="component">
+      <div class="comp-dot op"></div>
+      <div style="flex:1"><div class="comp-name">Authentication (Supabase)</div><div class="comp-detail">Login, invite flows, session management</div></div>
+      <span class="comp-status op-lbl">Operational</span>
+    </div>
+    <div class="component">
+      <div class="comp-dot op"></div>
+      <div style="flex:1"><div class="comp-name">Database (AWS RDS)</div><div class="comp-detail">Candidate, job, and match data · Multi-tenant</div></div>
+      <span class="comp-status op-lbl">Operational</span>
+    </div>
+    <div class="component">
+      <div class="comp-dot op"></div>
+      <div style="flex:1"><div class="comp-name">Background Orchestration (n8n)</div><div class="comp-detail">Search scheduling, workflow execution</div></div>
+      <span class="comp-status op-lbl">Operational</span>
+    </div>
+  </div>
+
+  <!-- Search & AI -->
+  <div class="section-title">Search &amp; AI</div>
+  <div class="card" style="margin-bottom:20px">
+    <div class="component">
+      <div class="comp-dot op"></div>
+      <div style="flex:1"><div class="comp-name">Candidate Search (13 sources)</div><div class="comp-detail">GIAS, School Websites, Apollo, PDL, Reed CV, CV Library and more</div></div>
+      <span class="comp-status op-lbl">Operational</span>
+    </div>
+    <div class="component">
+      <div class="comp-dot op"></div>
+      <div style="flex:1"><div class="comp-name">Job Finding (7 sources)</div><div class="comp-detail">DfE Teaching Vacancies, TES, Reed, Adzuna, MyNewTerm and more</div></div>
+      <span class="comp-status op-lbl">Operational</span>
+    </div>
+    <div class="component">
+      <div class="comp-dot op"></div>
+      <div style="flex:1"><div class="comp-name">AI Profile Building &amp; Matching</div><div class="comp-detail">Claude API · Sonnet 4.6 / Haiku 4.5</div></div>
+      <span class="comp-status op-lbl">Operational</span>
+    </div>
+    <div class="component">
+      <div class="comp-dot op"></div>
+      <div style="flex:1"><div class="comp-name">Browser Automation (Puppeteer / Apify)</div><div class="comp-detail">Web scraping for sources without APIs</div></div>
+      <span class="comp-status op-lbl">Operational</span>
+    </div>
+  </div>
+
+  <!-- Integrations -->
+  <div class="section-title">Integrations &amp; Email</div>
+  <div class="card" style="margin-bottom:20px">
+    <div class="component">
+      <div class="comp-dot op"></div>
+      <div style="flex:1"><div class="comp-name">Talink Compliance API</div><div class="comp-detail">DBS, RTW, CV, PoA, NI check integration · Last sync 2 mins ago</div></div>
+      <span class="comp-status op-lbl">Connected</span>
+    </div>
+    <div class="component">
+      <div class="comp-dot op"></div>
+      <div style="flex:1"><div class="comp-name">Outreach Email (SendGrid)</div><div class="comp-detail">Candidate outreach sequences · noreply@talentfinder.io</div></div>
+      <span class="comp-status op-lbl">Operational</span>
+    </div>
+    <div class="component">
+      <div class="comp-dot op"></div>
+      <div style="flex:1"><div class="comp-name">Apollo.io Sequences</div><div class="comp-detail">Outreach sequencing and reply tracking</div></div>
+      <span class="comp-status op-lbl">Operational</span>
+    </div>
+  </div>
+
+  <!-- Incident history -->
+  <div class="section-title">Incident History</div>
+  <div class="card">
+    <div class="incident-item">
+      <div class="incident-title">Apify scraper degraded performance <span class="resolved">Resolved</span></div>
+      <div class="incident-meta">14 May 2026, 09:12 – 11:34 BST · Duration: 2h 22m</div>
+      <div class="incident-body">School website scrapers returned slower-than-normal results due to rate limiting on a subset of school domains. Candidate search continued with reduced throughput. No data was lost. Resolved by adjusting scraper concurrency limits.</div>
+    </div>
+    <div class="incident-item">
+      <div class="incident-title">DfE Teaching Vacancies API slow response <span class="resolved">Resolved</span></div>
+      <div class="incident-meta">2 May 2026, 16:44 – 17:20 BST · Duration: 36m</div>
+      <div class="incident-body">The DfE Teaching Vacancies API experienced elevated response times due to maintenance on their end. Job fetching from this source was delayed; other job sources were unaffected. DfE resolved the issue on their side.</div>
+    </div>
+    <div style="padding:14px 18px;text-align:center;font-size:12px;color:#9CA3AF">No further incidents in the past 90 days.</div>
+  </div>
+
+</div>
+
+<div class="footer">
+  TalentFinder &middot; <a href="dashboard.html" style="color:#6366F1;text-decoration:none">Go to dashboard</a> &middot; support@talentfinder.io
+</div>
+
+</body>
+</html>
